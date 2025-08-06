@@ -1,0 +1,96 @@
+<div class="px-7 py-5 flex flex-col gap-4">
+  <% if (success_msg && success_msg.length > 0) { %>
+  <div class="bg-green-200 text-green-800 px-4 py-2 rounded mb-4 text-center font-bold">
+    <h1><%= success_msg %></h1>
+  </div>
+  <% } %>
+
+  <% if (error_msg && error_msg.length > 0) { %>
+  <div class="bg-red-200 text-red-800 px-4 py-2 rounded mb-4 text-center font-bold">
+    <h1><%= error_msg %></h1>
+  </div>
+  <% } %>
+
+  
+  <!-- Bagian 2 Kotak: Saldo dan Tombol "+" -->
+  <div class="flex gap-3">
+    <div class="w-full rounded-md px-2 py-4 h-auto bg-[#999966]">
+      <h1 class="text-start font-bold text-xl text-[#f4f4f1]">Saldo</h1>
+      <span id="tanggalHari" class="text-sm font-normal text-[#f4f4f1]"></span>
+      <div class="flex items-center gap-2 mt-1">
+        <p id="saldoDisplay" class="font-bold text-3xl text-[#f4f4f1]" data-saldo="Rp. <%= totalSaldo.toLocaleString('id-ID') %>">Rp. •••••
+          
+        </p>
+        <button id="toggleSaldo" class="focus:outline-none">
+          <svg id="iconEye" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#f4f4f1]" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </button>
+        <% if (totalSaldo < 0) { %>
+              <span class="text-white text-center rounded-md text-lg h-7 font-bold ml-3 w-20 bg-red-600">Tagihan</span>
+          <% } %>
+      </div>
+    </div>
+    
+    <div class="w-full rounded-md px-3 py-3 h-32 text-[#f4f4f1] bg-[#999966] hover:text-[#999966] hover:bg-[#f4f4f1]">
+      <a href="/saldo/tambah">
+      <div class="flex justify-center items-center h-full font-bold text-6xl ">
+        +
+      </div>
+      </a>
+    </div>
+  </div>
+
+  <% if (saldo.length === 0) { %>
+  <!-- Gambar Notes di Bawah -->
+  <div class="flex flex-col text-center items-center my-10 w-full ">
+    <img src="/image/error.svg" alt="notes" class="w-80">
+    <p class="font-bold text-2xl text-[#999966] py-6">Belum Ada Daftar Transaksi</p>
+  </div>
+  <% } %>
+
+
+<% saldo.forEach(function(item, index) { %>
+  <div class="flex items-stretch gap-4 px-4 py-3 rounded-md w-full
+    <%= item.JenisTranskaksi === 'pemasukan' ? 'bg-cyan-400' : 'bg-red-400' %>">
+    
+    <!-- Nomor -->
+    <div class="text-4xl font-bold flex items-center justify-center w-12">
+      <%= index + 1 %>
+    </div>
+
+    <!-- Info Transaksi -->
+    <div class="flex-1 flex flex-col justify-center">
+      <div class="text-2xl font-bold"><%= item.Transaksi %></div>
+      <div class="text-xl font-bold">Rp <%= item.Nominal.toLocaleString("id-ID") %></div>
+      <div class="text-sm font-semibold">
+        <%= new Date(item.Tanggal).toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }) %> pukul 
+        <%= new Date(item.Tanggal).toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit"
+        }) %>
+      </div>
+    </div>
+
+    <!-- Tombol Detail -->
+    <div class="flex items-center justify-center">
+      <a href="/saldo/detail/<%= item._id %>" class="bg-black text-white font-bold px-4 py-2 rounded-md hover:bg-white hover:text-black transition">
+        Detail
+      </a>
+    </div>
+  </div>
+<% }); %>
+
+
+</div>
+
+

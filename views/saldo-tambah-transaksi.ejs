@@ -1,0 +1,52 @@
+<div class=" bg-[#999966] justify-center items-center min-h-screen flex ">
+    <div class="w-250 h-auto mx-auto rounded-md bg-[#e2e2d3]">
+        <div class="flex items-center gap-0.5 px-4">
+            <div class="text-[#999966] text-2xl font-bold"><a href="/saldo">&laquo;</a></div>
+            <h1 class=" px-3 text-start font-bold text-2xl text-[#999966] my-3">Tambah Transaksi</h1>
+        </div>
+        <div class="px-4 py-2">
+            <form action="/saldo/tambah" method="post" enctype="multipart/form-data">
+                <div>
+                    <label for="Transaksi" class="font-bold text-xl text-[#999966]">Transaksi</label>
+                    <input type="text" name="Transaksi" class="bg-white w-full rounded-md px-2 py-1 " placeholder="Jajan" required>
+                </div>
+                <div>
+                    <label for="Nominal" class="font-bold text-xl text-[#999966]">Nominal</label>
+                    <input type="text" 
+                        name="Nominal" 
+                        id="nominalInput"
+                        inputmode="numeric" 
+                        placeholder="10.000" 
+                        class="bg-white w-full rounded-md px-2 py-1 "
+                        required>
+                </div>
+                <div>
+                    <label for="JenisTranskaksi" class="font-bold text-xl text-[#999966]  mb-2">Jenis Transaksi
+                    </label>
+                   <select name="JenisTranskaksi" id="jenisTransaksiSelect" class="bg-white font-bold w-full rounded-md px-2 py-1" required>
+                        <option value="pemasukan">Pemasukan</option>
+                        <option value="pengeluaran">Pengeluaran</option>
+                   </select>
+                </div>
+                <div>
+                    <label for="BuktiTransaksi" class="font-bold text-xl text-[#999966]">Bukti Transaksi</label>
+                    <input type="file" name="BuktiTransaksi" class="bg-white w-full rounded-md px-2 py-1 " placeholder="Jajan" >
+                </div>
+                <div>
+                    <label for="Catatan"  class="font-bold text-xl text-[#999966]">Catatan</label>
+                    <textarea type="text" name="Catatan" class="bg-white w-full rounded-md px-2 py-1 "></textarea>
+                </div>
+                <div>
+                    <label class="font-bold text-xl text-[#999966]">Tanggal & Waktu:</label>
+                    <div class="flex gap-2">
+                        <input type="date" name="tanggal" class="bg-white w-1/2 rounded-md px-2 py-1">
+                        <input type="time" name="waktu" class="bg-white w-1/2 rounded-md px-2 py-1">
+                    </div>
+                 </div>
+                 <div>
+                    <button type="submit" class="bg-[#999966] my-3 text-white py-2 rounded-md font-bold text-lg w-full hover:bg-[#e2e2d3] hover:text-[#999966]">Akumulasi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

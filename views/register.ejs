@@ -1,0 +1,44 @@
+<div class=" bg-[#999966] justify-center items-center min-h-screen flex ">
+    <div class="w-100 h-auto mx-auto rounded-md bg-[#e2e2d3]">
+        <div>
+            <h1 class="text-center font-bold text-2xl text-[#999966] my-3">Register</h1>
+        </div>
+        <% if (error_msg) {%>
+        <div class="p-2">
+            <div class="text-center w-full bg-red-400 rounded-md text-xl h"> <p><%= error_msg %></p></div>
+        </div>
+        <%}%>
+        <% if (success_msg) {%>
+        <div class="p-2">
+            <div class="text-center w-full bg-amber-300 rounded-md text-xl h"> <p><%= success_msg %></p></div>
+        </div>
+        <%}%>
+        <div class="p-4">
+            <form action="/register" method="post" >
+                <div class="flex flex-col my-3">
+                    <label for="email" class="font-bold text-xl text-[#999966]">Email</label>
+                    <input type="email" name="email" id="email" placeholder="email" class="bg-white w-full text-lg rounded-md  focus:outline-none focus:ring-2 focus:ring-[#999966]">
+                </div>
+                <div class="flex flex-col my-3">
+                    <label for="Username" class="font-bold text-xl text-[#999966]">Username</label>
+                    <input type="text" name="Username" id="Username" placeholder="Username" class="bg-white w-full text-lg rounded-md  focus:outline-none focus:ring-2 focus:ring-[#999966]">
+                </div>
+                <div class="flex flex-col my-3">
+                    <label for="password" class="font-bold text-xl text-[#999966]">Password</label>
+                    <input type="password" name="password" id="password" placeholder="password" class="bg-white w-full text-lg rounded-md  focus:outline-none focus:ring-2 focus:ring-[#999966]">
+                </div>
+                <div class="flex flex-col my-3">
+                    <label for="password2" class="font-bold text-xl text-[#999966]">Confirm Password</label>
+                    <input type="password" name="password2" id="password2" placeholder="Confirm Password" class="bg-white w-full text-lg rounded-md  focus:outline-none focus:ring-2 focus:ring-[#999966]">
+                </div>
+                <div>
+                    <button type="submit" class="bg-[#999966] my-3 text-white py-2 rounded-md font-bold text-lg w-full hover:bg-[#e2e2d3] hover:text-[#999966]" >Register</button>
+                </div>
+                <div class="text-center">
+                    <p>Already have an account ? <a href="/login" ><span class="text-[#999966] hover:underline">Login</span></a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+</div>
